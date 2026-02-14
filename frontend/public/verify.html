@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Galpón - Verificación</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .verify-container {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        .brand-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #0f2419 0%, #2d5a45 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-panel::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            top: 20%;
+            left: -100px;
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: white;
+        }
+
+        .brand-icon {
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 32px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(74, 222, 128, 0); }
+        }
+
+        .brand-icon i {
+            font-size: 56px;
+            color: #4ade80;
+        }
+
+        .brand-title { font-size: 32px; font-weight: 800; margin-bottom: 12px; }
+        .brand-subtitle { font-size: 16px; opacity: 0.8; max-width: 300px; line-height: 1.6; }
+
+        .form-panel {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f8fafc;
+            padding: 60px;
+        }
+
+        .verify-card {
+            width: 100%;
+            max-width: 440px;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .verify-header { margin-bottom: 32px; text-align: center; }
+        .verify-header h1 { font-size: 26px; font-weight: 800; color: #0f172a; margin-bottom: 12px; }
+        .verify-header p { color: #64748b; font-size: 14px; line-height: 1.6; }
+        .verify-header .email { color: #2d5a45; font-weight: 600; }
+
+        .error-msg {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .code-input-container {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .code-input {
+            width: 100%;
+            padding: 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 16px;
+            text-align: center;
+            font-family: 'Inter', monospace;
+            transition: all 0.2s ease;
+            background: white;
+        }
+
+        .code-input:focus {
+            outline: none;
+            border-color: #2d5a45;
+            box-shadow: 0 0 0 4px rgba(45, 90, 69, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #1a3d2e 0%, #2d5a45 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(45, 90, 69, 0.3); }
+        .submit-btn:disabled { background: #94a3b8; transform: none; box-shadow: none; cursor: not-allowed; }
+
+        .back-btn {
+            width: 100%;
+            padding: 14px;
+            background: white;
+            color: #64748b;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+
+        .info-box {
+            margin-top: 24px;
+            padding: 16px;
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #a7f3d0;
+        }
+
+        .info-box p { color: #065f46; font-size: 13px; font-weight: 500; }
+        .info-box .code-hint { font-size: 18px; font-weight: 700; margin-top: 8px; color: #059669; }
+
+        @media (max-width: 900px) {
+            .verify-container { flex-direction: column; }
+            .brand-panel { padding: 40px; min-height: 250px; }
+            .form-panel { padding: 40px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="verify-container">
+        <div class="brand-panel">
+            <div class="brand-content">
+                <div class="brand-icon">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <h1 class="brand-title">Verificación de Seguridad</h1>
+                <p class="brand-subtitle">Ingresa el código de 6 dígitos que enviamos a tu correo electrónico</p>
+            </div>
+        </div>
+
+        <div class="form-panel">
+            <div class="verify-card">
+                <div class="verify-header">
+                    <h1>Ingresa tu código</h1>
+                    <p id="email-display">Código enviado a: <span class="email">correo@ejemplo.com</span></p>
+                </div>
+
+                <div id="error-msg" class="error-msg"></div>
+
+                <form id="verifyForm">
+                    <input
+                        type="text"
+                        id="code"
+                        class="code-input"
+                        placeholder="000000"
+                        maxlength="6"
+                        required
+                        autocomplete="one-time-code"
+                        inputmode="numeric"
+                    >
+
+                    <button type="submit" id="submitBtn" class="submit-btn">
+                        <i class="fas fa-check-circle"></i>
+                        Verificar Código
+                    </button>
+
+                    <button type="button" class="back-btn" onclick="goBack()">
+                        <i class="fas fa-arrow-left"></i>
+                        Volver al inicio
+                    </button>
+                </form>
+
+                <div class="info-box" id="info-box">
+                    <p><i class="fas fa-clock"></i> El código expira en 15 minutos</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const email = localStorage.getItem('login_email');
+        const useDefaultCode = localStorage.getItem('use_default_code') === 'true';
+
+        if (!email) {
+            window.location.href = '/';
+        }
+
+        // Mostrar mensaje apropiado según el tipo de código
+        if (useDefaultCode) {
+            document.getElementById('email-display').innerHTML = 'Usuario: <span class="email">' + email + '</span>';
+            document.getElementById('info-box').innerHTML = '<p>🔑 Usa el código predeterminado:</p><div class="code-hint">123456</div>';
+        } else {
+            document.getElementById('email-display').innerHTML = 'Código enviado a: <span class="email">' + email + '</span>';
+        }
+
+        document.getElementById('code').addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+            document.getElementById('error-msg').style.display = 'none';
+        });
+
+        document.getElementById('verifyForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const code = document.getElementById('code').value;
+            const submitBtn = document.getElementById('submitBtn');
+            const errorMsg = document.getElementById('error-msg');
+
+            if (code.length !== 6) {
+                errorMsg.textContent = 'El código debe tener 6 dígitos';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verificando...';
+
+            try {
+                const response = await fetch(window.location.origin + '/api/auth/verify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, code })
+                });
+
+                const data = await response.json();
+
+                if (data.success && data.data) {
+                    localStorage.setItem('session_token', data.data.sessionToken);
+                    localStorage.setItem('sessionToken', data.data.sessionToken);
+                    localStorage.setItem('user', JSON.stringify(data.data.user));
+                    localStorage.removeItem('login_email');
+                    localStorage.removeItem('use_default_code');
+
+                    submitBtn.innerHTML = '<i class="fas fa-check"></i> ¡Verificado!';
+                    setTimeout(() => {
+                        window.location.href = window.location.origin + '/app-final.html';
+                    }, 500);
+                } else {
+                    errorMsg.textContent = data.message || 'Código inválido';
+                    errorMsg.style.display = 'block';
+                    document.getElementById('code').value = '';
+                    document.getElementById('code').focus();
+                }
+            } catch (err) {
+                errorMsg.textContent = 'Error de conexión. Verifica que el servidor esté corriendo.';
+                errorMsg.style.display = 'block';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> Verificar Código';
+            }
+        });
+
+        function goBack() {
+            localStorage.removeItem('login_email');
+            localStorage.removeItem('use_default_code');
+            window.location.href = '/';
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,34 @@
+# Archivos que no deben ser versionados
+
+# Variables de entorno
+.env
+
+# Composer
+vendor/
+composer.lock
+
+# Logs
+logs/
+*.log
+
+# Cache
+cache/
+temp/
+tmp/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Uploads temporales
+uploads/temp/
+
+# Documentación temporal
+docs/temp/
